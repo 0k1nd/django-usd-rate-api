@@ -1,0 +1,56 @@
+# Run:
+#   ruff check --config ./config/linting/linting.toml .
+#   ruff format --config ./config/linting/linting.toml .
+
+target-version = "py39"
+line-length = 120
+indent-width = 4
+include = ["**/*.py"]
+
+exclude = [
+  ".git",
+  ".venv",
+  "venv",
+  "__pycache__",
+  ".mypy_cache",
+  ".pytest_cache",
+  ".ruff_cache",
+  "build",
+  "dist",
+  "static",
+  "media",
+  "docker",
+  "node_modules",
+  "**/migrations/**",
+]
+
+fix = false
+unsafe-fixes = false
+
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = ["E501", "B008"]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|_+[a-zA-Z0-9_]*[a-zA-Z0-9]+)$"
+
+
+[lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+known-first-party = ["apps", "_project", "config"]
+
+
+[lint.per-file-ignores]
+"_project/**/settings.py" = ["F401", "E402"]
+"_project/**/urls.py" = ["E402"]
+"**/tests/**/*.py" = ["S101", "B011"]

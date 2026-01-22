@@ -27,16 +27,16 @@ RUN uv sync --locked --all-extras --dev
 
 COPY . .
 
-RUN sed -i 's/\r$//' docker/dev/entrypoint.sh \
-    && sed -i 's/\r$//' docker/dev/cmd_start_web.sh \
-    && sed -i 's/\r$//' docker/dev/celery/cmd_start_celery.sh \
-    && sed -i 's/\r$//' docker/dev/celery/cmd_start_celery_beat.sh \
-    && chmod +x docker/dev/entrypoint.sh \
-               docker/dev/cmd_start_web.sh \
-               docker/dev/celery/cmd_start_celery.sh \
-               docker/dev/celery/cmd_start_celery_beat.sh
+RUN sed -i 's/\r$//' docker/entrypoint.sh \
+    && sed -i 's/\r$//' docker/cmd_start_web.sh \
+    && sed -i 's/\r$//' docker/celery/cmd_start_celery.sh \
+    && sed -i 's/\r$//' docker/celery/cmd_start_celery_beat.sh \
+    && chmod +x docker/entrypoint.sh \
+               docker/cmd_start_web.sh \
+               docker/celery/cmd_start_celery.sh \
+               docker/celery/cmd_start_celery_beat.sh
 
 USER root
 
-ENTRYPOINT ["/app/docker/dev/entrypoint.sh"]
-CMD ["/app/docker/dev/cmd_start_web.sh"]
+ENTRYPOINT ["/app/docker/entrypoint.sh"]
+CMD ["/app/docker/cmd_start_web.sh"]
